@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/create-new-feature.sh:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(.specify/scripts/setup-plan.sh --json)",
+      "Bash(.specify/scripts/check-task-prerequisites.sh --json)",
+      "Bash(python -m pytest:*)",
+      "Bash(pip install:*)",
+      "Bash(.:*)",
+      "Bash(python -c:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run dev:*)",
+      "Bash(chmod:*)",
+      "Bash(cmd:*)",
+      "Bash(docker:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(eslint:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

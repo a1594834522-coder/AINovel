@@ -1,6 +1,3 @@
-description = "Break down the plan into executable tasks. This is the third step in the Spec-Driven Development lifecycle."
-
-prompt = """
 
 Break down the plan into executable tasks.
 
@@ -57,7 +54,6 @@ Given the context provided as an argument, do this:
    - Dependency notes
    - Parallel execution guidance
 
-Context for task generation: {{args}}
+Context for task generation: $ARGUMENTS
 
 The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
-"""

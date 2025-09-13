@@ -1,0 +1,55 @@
+# Cloudflare Pages 构建配置
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# 环境变量构建时设置
+[build.environment]
+  VITE_API_BASE = "/api"
+
+# 重定向规则 - 处理 SPA 路由
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 自定义头信息
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# API 代理到 Workers
+[[redirects]]
+  from = "/api/*"
+  to = "https://your-worker.your-subdomain.workers.dev/api/:splat"
+  status = 200
+
+# 缓存策略
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

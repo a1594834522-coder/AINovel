@@ -1,6 +1,3 @@
-description = "Plan how to implement the specified feature. This is the second step in the Spec-Driven Development lifecycle."
-
-prompt = """
 
 Plan how to implement the specified feature.
 
@@ -27,7 +24,7 @@ Given the implementation details provided as an argument, do this:
      * Phase 0 generates research.md
      * Phase 1 generates data-model.md, contracts/, quickstart.md
      * Phase 2 generates tasks.md
-   - Incorporate user-provided details from arguments into Technical Context: {{args}}
+   - Incorporate user-provided details from arguments into Technical Context: $ARGUMENTS
    - Update Progress Tracking as you complete each phase
 
 5. Verify execution completed:
@@ -38,4 +35,3 @@ Given the implementation details provided as an argument, do this:
 6. Report results with branch name, file paths, and generated artifacts.
 
 Use absolute paths with the repository root for all file operations to avoid path issues.
-"""
