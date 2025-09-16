@@ -1,39 +1,46 @@
-version: '3.9'
-services:
+﻿services:
   backend:
     build:
-      context: .
-      dockerfile: backend/Dockerfile
-    # 生产建议：将 RESET_DB_ON_STARTUP 设为 0；如需禁用 AI 调用，设置 DISABLE_GEMINI=1
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ainovel-backend:latest
     environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
-      - DISABLE_GEMINI=${DISABLE_GEMINI:-0}
-      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:///./ainovel.db}
-      - RESET_DB_ON_STARTUP=${RESET_DB_ON_STARTUP:-0}
-      - SKIP_DATABASE_INIT=1
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      DISABLE_GEMINI: ${DISABLE_GEMINI:-0}
+      DATABASE_URL: ${DATABASE_URL:-sqlite+aiosqlite:////app/data/ainovel.db}
+      RESET_DB_ON_STARTUP: ${RESET_DB_ON_STARTUP:-0}
+      SKIP_DATABASE_INIT: ${SKIP_DATABASE_INIT:-0}
     volumes:
-      - ainovel_db:/app/backend/src
+      - backend_data:/app/data
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
-      interval: 10s
-      timeout: 3s
-      retries: 10
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
   frontend:
-    # 构建前端并以 Nginx 提供静态资源；/api 反向代理到 backend:8000
     build:
-      context: .
-      dockerfile: frontend/Dockerfile
+      context: ./frontend
+      dockerfile: Dockerfile
       args:
-        - VITE_API_BASE=${VITE_API_BASE:-/api}
+        VITE_API_BASE: ${VITE_API_BASE:-/api}
+    image: ainovel-frontend:latest
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
-      - "3000:80"
+      - "${FRONTEND_PORT:-3000}:80"
+    restart: unless-stopped
 
 volumes:
-  ainovel_db:
-    driver: local
+  backend_data:
+    name: ainovel_backend_data
+
+networks:
+  default:
+    name: ainovel_network
+    driver: bridge

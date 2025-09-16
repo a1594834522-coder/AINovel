@@ -1,0 +1,9 @@
+﻿node_modules
+# Build artefacts
+/dist
+coverage
+npm-debug.log*
+.DS_Store
+.env
+.env.*
+.vscode

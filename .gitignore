@@ -31,6 +31,7 @@ coverage.xml
 backend/**/data/*.db
 backend/**/dev.db
 backend/**/app.db
+ainovel.db
 
 # ---- Node / 前端 ----
 node_modules/
@@ -54,4 +55,6 @@ pnpm-debug.log*
 *.temp
 *.swp
 *.swo
+
+AGENTS.md
 

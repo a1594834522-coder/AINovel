@@ -1,25 +1,28 @@
-FROM python:3.11-slim AS base
+﻿FROM python:3.11-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 WORKDIR /app
 
-# 可选：系统依赖（如需构建扩展）
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential curl \
+# Install build tools only when native extensions are needed
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends build-essential curl \
  && rm -rf /var/lib/apt/lists/*
 
-# 安装依赖
-COPY backend/requirements.txt /app/backend/requirements.txt
-RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+# Install Python dependencies
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
-# 复制源码
-COPY backend /app/backend
+# Copy project source
+COPY . /app
 
-# 运行配置
-ENV PYTHONPATH=/app/backend/src
-WORKDIR /app/backend/src
+# Create runtime user and writable data directory
+RUN adduser --disabled-password --gecos "" ainovel \
+ && mkdir -p /app/data \
+ && chown -R ainovel:ainovel /app
 
-# 创建数据目录
-RUN mkdir -p /app/backend/data
+USER ainovel
+ENV PYTHONPATH=/app/src
+WORKDIR /app/src
+
 EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
