@@ -31,7 +31,7 @@ coverage.xml
 backend/**/data/*.db
 backend/**/dev.db
 backend/**/app.db
-ainovel.db
+*.db
 
 # ---- Node / 前端 ----
 node_modules/
